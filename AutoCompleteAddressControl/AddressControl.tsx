@@ -2,6 +2,7 @@ import * as React from 'react';
 import { SearchBox } from '@mapbox/search-js-react';
 import { OutputAddress } from './interfaces/address';
 import { MapboxResponse } from './interfaces/mapbox';
+import { toAddress } from './toAddress';
 
 export interface IAddressInputControlProps {
   mapboxKey: string,
@@ -13,15 +14,7 @@ const AddressControl = ({ mapboxKey, street, onAddressConfirmed } : IAddressInpu
   const [streetAddress, setAddress] = React.useState(street);
 
   const onAddressSelected = (d: MapboxResponse) => {
-    const addressProperties = d.features[0]?.properties;
-
-    const result: OutputAddress = {
-      street: addressProperties.context.address?.name ?? addressProperties.name ?? "",
-      state: addressProperties.context.place?.name ?? addressProperties.context.locality?.name ?? "",
-      city: addressProperties.context.region?.name ?? "",
-      zipcode: addressProperties.context.postcode?.name ?? "",
-      country: addressProperties.context.country?.name ?? ""
-    };
+    const result = toAddress(d);
 
     onAddressConfirmed(result);
     setAddress(result.street);
