@@ -10,6 +10,7 @@
     "rebuild": "pcf-scripts rebuild",
     "start": "pcf-scripts start",
     "start:watch": "pcf-scripts start watch",
+    "test": "node --test \"test/**/*.test.ts\"",
     "refreshTypes": "pcf-scripts refreshTypes"
   },
   "dependencies": {

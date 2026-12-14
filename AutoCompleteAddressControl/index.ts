@@ -3,12 +3,15 @@ import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import AddressInputControl, { IAddressInputControlProps } from "./AddressControl";
 import { OutputAddress } from "./interfaces/address";
+import { mapboxKey } from "./mapboxKey";
 type IControlContext = ComponentFramework.Context<IInputs>;
 
 export class AutoCompleteAddressControl implements ComponentFramework.StandardControl<IInputs, IOutputs> {
     private container: HTMLDivElement;
 	private notifyOutputChanged: () => void;
     private address: OutputAddress;
+    private key?: string;  // undefined until read: the search box waits for it
+    private context: IControlContext;
 
     constructor()
     {
@@ -18,17 +21,26 @@ export class AutoCompleteAddressControl implements ComponentFramework.StandardCo
     {
         this.container = container;
 		this.notifyOutputChanged = notifyOutputChanged;
-		this.renderControl(context);
+        this.context = context;
+        mapboxKey(context.webAPI, context.parameters.mapboxApiKeyVariable.raw, context.parameters.mapboxApiKey.raw ?? "")
+            .then(key => {
+                this.key = key;
+                this.renderControl(this.context);
+            });
     }
 
     public updateView(context: IControlContext): void
     {
+        this.context = context;
         this.renderControl(context);
     }
 
     private renderControl(context: IControlContext): void {
+        if (this.key === undefined) {
+            return;
+        }
         const props: IAddressInputControlProps = {
-            mapboxKey: context.parameters.mapboxApiKey.raw ?? "",
+            mapboxKey: this.key,
             street: context.parameters.street.raw ?? "",
             onAddressConfirmed: this.handleAddressConfirmation
         }
@@ -54,5 +66,6 @@ export class AutoCompleteAddressControl implements ComponentFramework.StandardCo
 
     public destroy(): void
     {
+        ReactDOM.unmountComponentAtNode(this.container);
     }
 }

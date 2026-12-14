@@ -1,5 +1,6 @@
 {
     "extends": "./node_modules/pcf-scripts/tsconfig_base.json",
+    "exclude": ["./node_modules", "./test"],
     "compilerOptions": {
         "typeRoots": ["node_modules/@types"]
     }
