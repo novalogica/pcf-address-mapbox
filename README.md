@@ -18,7 +18,18 @@ Once the control is added, you need to provide the following fields:
 | State | The field where the state will be stored   |
 | Zipcode | The field where the zipcode will be stored   |
 | Country | 	The field where the country will be stored   |
-| Mapbox Api Key | Provide Mapbox API Key (sign up and get it from https://www.mapbox.com/) |
+| Mapbox Api Key | Mapbox API Key (sign up and get it from https://www.mapbox.com/). Optional when an environment variable is named |
+| Mapbox Api Key environment variable | Optional. Schema name of a text environment variable that holds the key, for example `nl_MapboxApiKey` |
+
+### Keeping the key out of the form
+Name an environment variable in **Mapbox Api Key environment variable** and leave **Mapbox Api Key** empty: the key then lives in the solution's environment variable, with one value per environment, and not in the form's source. The control reads the variable's current value, else its default value, else **Mapbox Api Key**.
+
+Users need read access to the Environment Variable Definition and Environment Variable Value tables. Until the key is read, the search box is not shown.
+
+A Mapbox public key (`pk.`) reaches the browser either way: restrict it to your environments' URLs in your Mapbox account.
+
+### Test
+    npm test
 
 
 
